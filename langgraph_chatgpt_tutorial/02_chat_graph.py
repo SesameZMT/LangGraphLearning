@@ -26,4 +26,10 @@ def build_graph(model=None):
 if __name__ == "__main__":
     graph = build_graph()
     result = graph.invoke({"messages": [("user", "举例说明 State、Node 和 Edge。")]})
-    print(result["messages"][-1].text)
+    # 打印result["messages"]每一个元素的text属性和type属性
+    for message in result["messages"]:
+        print(f"{message.type}: {message.text}")
+    # 没加checkpointer，所以每次运行都会重新调用模型，得到不同的回答
+    result = graph.invoke({"messages": [("user", "请将上一个回答翻译成英文。")]})
+    for message in result["messages"]:
+        print(f"{message.type}: {message.text}")
